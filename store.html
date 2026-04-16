@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Store – Larmal Gaming World</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">LARMAL <span class="accent">GAMING</span> WORLD</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="store.html" class="active">Store</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn-outline">Sign In</a>
+      <a href="signin.html#register" class="btn-neon">Join Now</a>
+    </div>
+  </nav>
+
+  <!-- STORE HERO -->
+  <section class="store-hero">
+    <div class="glow-orb orb1"></div>
+    <div class="grid-overlay"></div>
+    <h1>Game <span class="accent">Store</span></h1>
+    <p>Browse thousands of games — from indie gems to AAA blockbusters</p>
+    <div class="search-bar">
+      <input type="text" placeholder="🔍  Search for a game..." id="searchInput" oninput="filterGames()"/>
+    </div>
+  </section>
+
+  <!-- STORE LAYOUT -->
+  <section class="store-layout">
+    <!-- SIDEBAR FILTERS -->
+    <aside class="store-sidebar">
+      <h3>Filter</h3>
+
+      <div class="filter-section">
+        <h4>Genre</h4>
+        <label><input type="checkbox" onchange="filterGames()" value="action"/> Action / FPS</label>
+        <label><input type="checkbox" onchange="filterGames()" value="rpg"/> RPG / Fantasy</label>
+        <label><input type="checkbox" onchange="filterGames()" value="racing"/> Racing / Sports</label>
+        <label><input type="checkbox" onchange="filterGames()" value="scifi"/> Sci-Fi / Space</label>
+        <label><input type="checkbox" onchange="filterGames()" value="strategy"/> Strategy</label>
+        <label><input type="checkbox" onchange="filterGames()" value="multiplayer"/> Multiplayer</label>
+      </div>
+
+      <div class="filter-section">
+        <h4>Price Range</h4>
+        <label><input type="radio" name="price" onchange="filterGames()" value="all" checked/> All Prices</label>
+        <label><input type="radio" name="price" onchange="filterGames()" value="free"/> Free</label>
+        <label><input type="radio" name="price" onchange="filterGames()" value="under20"/> Under $20</label>
+        <label><input type="radio" name="price" onchange="filterGames()" value="under40"/> $20 – $40</label>
+        <label><input type="radio" name="price" onchange="filterGames()" value="over40"/> $40+</label>
+      </div>
+
+      <div class="filter-section">
+        <h4>Rating</h4>
+        <label><input type="radio" name="rating" value="all" checked onchange="filterGames()"/> All Ratings</label>
+        <label><input type="radio" name="rating" value="4.5" onchange="filterGames()"/> ★ 4.5+</label>
+        <label><input type="radio" name="rating" value="4.0" onchange="filterGames()"/> ★ 4.0+</label>
+      </div>
+    </aside>
+
+    <!-- GAME LISTINGS -->
+    <div class="store-main">
+      <div class="store-toolbar">
+        <span id="game-count">Showing 8 games</span>
+        <select onchange="sortGames(this.value)">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+      <div class="store-grid" id="storeGrid">
+        <!-- Game Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>© 2025 Larmal Gaming World. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const games = [
+      { id:1, name:"CyberStrike X", genre:"action", price:29.99, rating:4.8, badge:"HOT", bg:"linear-gradient(135deg,#001a33,#003366,#00aaff)", emoji:"🔫" },
+      { id:2, name:"Shadow Realm", genre:"rpg", price:19.99, rating:4.6, badge:"NEW", bg:"linear-gradient(135deg,#1a0033,#330066,#aa00ff)", emoji:"⚔️" },
+      { id:3, name:"TurboRace 2099", genre:"racing", price:24.99, rating:4.5, badge:"", bg:"linear-gradient(135deg,#1a1100,#332200,#ff8800)", emoji:"🏎️" },
+      { id:4, name:"Galactic Frontier", genre:"scifi", price:17.99, rating:4.9, badge:"-40%", bg:"linear-gradient(135deg,#001a0d,#003319,#00ff66)", emoji:"🌌" },
+      { id:5, name:"StratoCommand", genre:"strategy", price:14.99, rating:4.3, badge:"", bg:"linear-gradient(135deg,#0d0d1a,#1a1a33,#4444ff)", emoji:"🧩" },
+      { id:6, name:"NeonBrawl Online", genre:"multiplayer", price:0, rating:4.4, badge:"FREE", bg:"linear-gradient(135deg,#1a0011,#33001f,#ff0066)", emoji:"👊" },
+      { id:7, name:"Dungeons of Eternity", genre:"rpg", price:39.99, rating:4.7, badge:"", bg:"linear-gradient(135deg,#1a0a00,#331500,#ff6600)", emoji:"🧙" },
+      { id:8, name:"StarFighter Elite", genre:"scifi", price:44.99, rating:4.8, badge:"HOT", bg:"linear-gradient(135deg,#00001a,#000033,#0000ff)", emoji:"🚀" },
+    ];
+
+    let currentGames = [...games];
+
+    function renderGames(list) {
+      const grid = document.getElementById('storeGrid');
+      document.getElementById('game-count').textContent = `Showing ${list.length} games`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="no-results">No games match your filters.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(g => `
+        <div class="game-card" onclick="window.location='game.html'">
+          <div class="game-thumb" style="background:${g.bg};">
+            <span class="game-emoji">${g.emoji}</span>
+            ${g.badge ? `<div class="game-badge ${g.badge==='HOT'?'hot':g.badge==='NEW'?'new':g.badge==='FREE'?'free':'sale'}">${g.badge}</div>` : ''}
+          </div>
+          <div class="game-info">
+            <h3>${g.name}</h3>
+            <p>${g.genre.charAt(0).toUpperCase()+g.genre.slice(1)}</p>
+            <div class="game-meta">
+              <span class="game-rating">★ ${g.rating}</span>
+              <span class="game-price">${g.price === 0 ? 'FREE' : '$' + g.price.toFixed(2)}</span>
+            </div>
+            <button class="btn-neon small" onclick="event.stopPropagation();alert('Added to cart! Connect a backend to make this real.')">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGames() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const genres = [...document.querySelectorAll('.filter-section input[type=checkbox]:checked')].map(c=>c.value);
+      const price = document.querySelector('input[name=price]:checked').value;
+      const rating = parseFloat(document.querySelector('input[name=rating]:checked').value) || 0;
+
+      currentGames = games.filter(g => {
+        if (search && !g.name.toLowerCase().includes(search)) return false;
+        if (genres.length && !genres.includes(g.genre)) return false;
+        if (price === 'free' && g.price !== 0) return false;
+        if (price === 'under20' && g.price >= 20) return false;
+        if (price === 'under40' && (g.price < 20 || g.price >= 40)) return false;
+        if (price === 'over40' && g.price < 40) return false;
+        if (rating && g.rating < rating) return false;
+        return true;
+      });
+      renderGames(currentGames);
+    }
+
+    function sortGames(val) {
+      const sorted = [...currentGames];
+      if (val === 'price-asc') sorted.sort((a,b) => a.price - b.price);
+      if (val === 'price-desc') sorted.sort((a,b) => b.price - a.price);
+      if (val === 'rating') sorted.sort((a,b) => b.rating - a.rating);
+      renderGames(sorted);
+    }
+
+    renderGames(games);
+  </script>
+</body>
+</html>

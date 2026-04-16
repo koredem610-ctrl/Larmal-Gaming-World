@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Larmal Gaming World</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">LARMAL <span class="accent">GAMING</span> WORLD</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="store.html">Store</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn-outline">Sign In</a>
+      <a href="signin.html#register" class="btn-neon">Join Now</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="glow-orb orb1"></div>
+      <div class="glow-orb orb2"></div>
+      <div class="glow-orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🎮 NEXT-GEN GAMING MARKETPLACE</div>
+      <h1 class="hero-title">
+        ENTER THE<br/>
+        <span class="neon-text">ULTIMATE</span><br/>
+        GAMING REALM
+      </h1>
+      <p class="hero-sub">Discover, purchase, and play thousands of games from around the world. Your adventure begins here.</p>
+      <div class="hero-buttons">
+        <a href="store.html" class="btn-neon large">Browse Games</a>
+        <a href="signin.html" class="btn-ghost large">Create Account</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Games</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">2M+</span><span class="stat-label">Gamers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Countries</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="game-card-float card-a">
+        <div class="fc-img" style="background: linear-gradient(135deg,#0ff,#007);">🔫</div>
+        <div class="fc-info"><span>CyberStrike X</span><small>$29.99</small></div>
+      </div>
+      <div class="game-card-float card-b">
+        <div class="fc-img" style="background: linear-gradient(135deg,#f0f,#700);">⚔️</div>
+        <div class="fc-info"><span>Shadow Realm</span><small>$19.99</small></div>
+      </div>
+      <div class="game-card-float card-c">
+        <div class="fc-img" style="background: linear-gradient(135deg,#ff0,#070);">🏎️</div>
+        <div class="fc-info"><span>TurboRace 2099</span><small>$24.99</small></div>
+      </div>
+      <div class="central-orb">
+        <div class="orb-ring r1"></div>
+        <div class="orb-ring r2"></div>
+        <div class="orb-ring r3"></div>
+        <span class="orb-icon">🌐</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CATEGORIES -->
+  <section class="categories">
+    <div class="section-header">
+      <h2>Browse <span class="accent">Categories</span></h2>
+      <p>Find your perfect game genre</p>
+    </div>
+    <div class="cat-grid">
+      <a href="store.html" class="cat-card" style="--cat-color:#00ffff;">
+        <span class="cat-icon">🔫</span>
+        <span class="cat-name">Action / FPS</span>
+        <span class="cat-count">1,240 games</span>
+      </a>
+      <a href="store.html" class="cat-card" style="--cat-color:#ff00ff;">
+        <span class="cat-icon">🧙</span>
+        <span class="cat-name">RPG / Fantasy</span>
+        <span class="cat-count">980 games</span>
+      </a>
+      <a href="store.html" class="cat-card" style="--cat-color:#ffff00;">
+        <span class="cat-icon">🏎️</span>
+        <span class="cat-name">Racing / Sports</span>
+        <span class="cat-count">530 games</span>
+      </a>
+      <a href="store.html" class="cat-card" style="--cat-color:#00ff88;">
+        <span class="cat-icon">🧩</span>
+        <span class="cat-name">Strategy / Puzzle</span>
+        <span class="cat-count">720 games</span>
+      </a>
+      <a href="store.html" class="cat-card" style="--cat-color:#ff6600;">
+        <span class="cat-icon">🌌</span>
+        <span class="cat-name">Sci-Fi / Space</span>
+        <span class="cat-count">410 games</span>
+      </a>
+      <a href="store.html" class="cat-card" style="--cat-color:#aa00ff;">
+        <span class="cat-icon">👥</span>
+        <span class="cat-name">Multiplayer</span>
+        <span class="cat-count">890 games</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED GAMES -->
+  <section class="featured">
+    <div class="section-header">
+      <h2>Featured <span class="accent">Games</span></h2>
+      <a href="store.html" class="see-all">View All →</a>
+    </div>
+    <div class="games-grid">
+      <div class="game-card" onclick="window.location='game.html'">
+        <div class="game-thumb" style="background:linear-gradient(135deg,#001a33,#003366,#00aaff);">
+          <span class="game-emoji">🔫</span>
+          <div class="game-badge hot">HOT</div>
+        </div>
+        <div class="game-info">
+          <h3>CyberStrike X</h3>
+          <p>Action / FPS</p>
+          <div class="game-meta">
+            <span class="game-rating">★ 4.8</span>
+            <span class="game-price">$29.99</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card" onclick="window.location='game.html'">
+        <div class="game-thumb" style="background:linear-gradient(135deg,#1a0033,#330066,#aa00ff);">
+          <span class="game-emoji">⚔️</span>
+          <div class="game-badge new">NEW</div>
+        </div>
+        <div class="game-info">
+          <h3>Shadow Realm</h3>
+          <p>RPG / Dark Fantasy</p>
+          <div class="game-meta">
+            <span class="game-rating">★ 4.6</span>
+            <span class="game-price">$19.99</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card" onclick="window.location='game.html'">
+        <div class="game-thumb" style="background:linear-gradient(135deg,#1a1100,#332200,#ff8800);">
+          <span class="game-emoji">🏎️</span>
+        </div>
+        <div class="game-info">
+          <h3>TurboRace 2099</h3>
+          <p>Racing / Arcade</p>
+          <div class="game-meta">
+            <span class="game-rating">★ 4.5</span>
+            <span class="game-price">$24.99</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card" onclick="window.location='game.html'">
+        <div class="game-thumb" style="background:linear-gradient(135deg,#001a0d,#003319,#00ff66);">
+          <span class="game-emoji">🌌</span>
+          <div class="game-badge sale">-40%</div>
+        </div>
+        <div class="game-info">
+          <h3>Galactic Frontier</h3>
+          <p>Sci-Fi / Open World</p>
+          <div class="game-meta">
+            <span class="game-rating">★ 4.9</span>
+            <span class="game-price">$17.99</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LARMAL -->
+  <section class="why-us" id="about">
+    <div class="section-header">
+      <h2>Why <span class="accent">Larmal Gaming World?</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Instant Delivery</h3>
+        <p>Get your game keys instantly after purchase. No waiting, no delays.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h3>Secure Payments</h3>
+        <p>Bank-level encryption protects every transaction on our platform.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌍</div>
+        <h3>Global Access</h3>
+        <p>Shop from anywhere in the world with multi-currency support.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎁</div>
+        <h3>Exclusive Deals</h3>
+        <p>Members get weekly discounts, bundles, and early-access offers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">LARMAL <span class="accent">GAMING</span> WORLD</span>
+        </div>
+        <p>The ultimate destination for gamers worldwide. Buy, play, and connect.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="store.html">Store</a>
+        <a href="signin.html">Sign In</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Refund Policy</a>
+      </div>
+      <div class="footer-links">
+        <h4>Follow Us</h4>
+        <a href="#">Twitter / X</a>
+        <a href="#">Discord</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Larmal Gaming World. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
